@@ -52,7 +52,7 @@
     "@typescript-eslint/eslint-plugin": "^8.8.0",
     "@typescript-eslint/parser": "^8.8.0",
     "eslint": "^9.11.0",
-    "eslint-config-expo": "~10.0.0",
+    "eslint-config-expo": "~56.0.4",
     "jest": "^30.0.0",
     "jest-expo": "~54.0.0",
     "prettier": "^3.4.0",
