@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Smart Tourist Discovery",
+    "slug": "smart-tourist-discovery",
+    "scheme": "touristdiscovery",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6c09d2b8-5a19-45d4-9b44-a0f926ca9f42"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smarttourist.discovery",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Location is used to show nearby places and distances."
+      }
+    },
+    "android": {
+      "package": "com.smarttourist.discovery",
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Location is used only when you search nearby places."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiBaseUrl": "${EXPO_PUBLIC_API_BASE_URL}",
+      "sentryDsn": "${EXPO_PUBLIC_SENTRY_DSN}",
+      "eas": {
+        "projectId": "6c09d2b8-5a19-45d4-9b44-a0f926ca9f42"
+      }
+    }
+  }
+}

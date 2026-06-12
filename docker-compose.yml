@@ -1,0 +1,158 @@
+x-backend-environment: &backend-environment
+  ENVIRONMENT: ${ENVIRONMENT:-local}
+  API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+  DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://places:places@postgres:5432/places}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-a-long-random-secret}
+  JWT_ISSUER: ${JWT_ISSUER:-smart-tourist-discovery}
+  ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-20}
+  REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-30}
+  GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+  GOOGLE_PLACES_DAILY_CALL_LIMIT: ${GOOGLE_PLACES_DAILY_CALL_LIMIT:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5-mini}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:8081}
+  TRUST_FORWARDED_FOR: ${TRUST_FORWARDED_FOR:-false}
+  RATE_LIMIT_REDIS_PREFIX: ${RATE_LIMIT_REDIS_PREFIX:-places-api}
+  DISCOVERY_CACHE_TTL_SECONDS: ${DISCOVERY_CACHE_TTL_SECONDS:-300}
+  PROVIDER_STALE_AFTER_HOURS: ${PROVIDER_STALE_AFTER_HOURS:-72}
+  ANALYTICS_EVENT_RETENTION_DAYS: ${ANALYTICS_EVENT_RETENTION_DAYS:-180}
+  TRENDING_REFRESH_INTERVAL_MINUTES: ${TRENDING_REFRESH_INTERVAL_MINUTES:-30}
+  PROVIDER_REFRESH_INTERVAL_MINUTES: ${PROVIDER_REFRESH_INTERVAL_MINUTES:-360}
+  ANALYTICS_CLEANUP_INTERVAL_MINUTES: ${ANALYTICS_CLEANUP_INTERVAL_MINUTES:-1440}
+  ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+  ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+  ADMIN_BOOTSTRAP_DISPLAY_NAME: ${ADMIN_BOOTSTRAP_DISPLAY_NAME:-}
+
+x-app-security: &app-security
+  init: true
+  pids_limit: 256
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: places
+      POSTGRES_PASSWORD: places
+      POSTGRES_DB: places
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U places -d places"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    <<: *app-security
+    tmpfs:
+      - /tmp:mode=1777
+    build:
+      context: ./backend
+    environment: *backend-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  backend:
+    <<: *app-security
+    tmpfs:
+      - /tmp:mode=1777
+    build:
+      context: ./backend
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/ready"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  worker:
+    <<: *app-security
+    tmpfs:
+      - /tmp:mode=1777
+    build:
+      context: ./backend
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    command: ["dramatiq", "app.worker"]
+    healthcheck:
+      disable: true
+
+  scheduler:
+    <<: *app-security
+    tmpfs:
+      - /tmp:mode=1777
+    build:
+      context: ./backend
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    command: ["python", "-m", "app.jobs.scheduler"]
+    healthcheck:
+      disable: true
+
+  admin:
+    <<: *app-security
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=1777
+      - /var/cache/nginx:uid=101,gid=101,mode=755
+      - /var/run:uid=101,gid=101,mode=755
+      - /var/log/nginx:uid=101,gid=101,mode=755
+    build:
+      context: ./admin
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+        VITE_ENVIRONMENT: ${ENVIRONMENT:-local}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:8080"
+
+volumes:
+  postgres-data:
+  redis-data:

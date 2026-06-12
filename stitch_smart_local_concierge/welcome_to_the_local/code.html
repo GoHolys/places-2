@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Local - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#dae1ff",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-secondary-fixed-variant": "#003fa4",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "on-secondary-container": "#f9f7ff",
+                    "background": "#fdf8f8",
+                    "outline-variant": "#c4c7c7",
+                    "primary-container": "#1c1b1b",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary-container": "#838486",
+                    "secondary-fixed-dim": "#b3c5ff",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-bright": "#fdf8f8",
+                    "inverse-on-surface": "#f4f0ef",
+                    "tertiary-fixed": "#e2e2e4",
+                    "on-primary-fixed": "#1c1b1b",
+                    "secondary-container": "#0266ff",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "secondary": "#0050cc",
+                    "surface": "#fdf8f8",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#ebe7e6",
+                    "primary": "#000000",
+                    "primary-fixed": "#e5e2e1",
+                    "on-background": "#1c1b1b",
+                    "surface-container-low": "#f7f3f2",
+                    "outline": "#747878",
+                    "inverse-surface": "#313030",
+                    "on-secondary-fixed": "#001849",
+                    "surface-container": "#f1edec",
+                    "on-surface": "#1c1b1b",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "on-primary-container": "#858383",
+                    "tertiary-container": "#1a1c1d",
+                    "surface-dim": "#ddd9d8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-mobile": "20px",
+                    "margin-tablet": "40px",
+                    "sm": "8px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "52px",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "38px",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<main class="flex flex-col min-h-screen w-full relative">
+<div class="flex-1 w-full relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stunning, high-resolution lifestyle photograph of a modern traveler exploring a vibrant, sunlit European coastal city from a high stone balcony. The aesthetic is bright, airy, and high-end, fitting a minimalist editorial travel magazine. The lighting is golden hour soft white, casting gentle shadows that emphasize the architectural textures of the terracotta roofs and cobblestone streets below. The color palette features natural warm tones contrasting with the bright blue of the distant ocean, conveying a sense of premium, curated discovery." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKGghyKAmIIr8RBnhfNJm9T591Zq7WOyyil6b4X8dHj5D2q0wEjWncOYfgAvSC2wL03QuuupKGHDCY6UzKtIOemBgzOuMX3V2RG4OtnbHBkaNE9dsfQQhdPFhNdWo9Iqe1soR30iydQzcUu4d8-Rs2rt2voHFw2oIAmFIzuATbVolc-cKLDpkSmeaGcCFY79bC_nRSkaH569TRJ5iREbv4Fr9eOvIKUNlpXcAEo8e9Ke5_nnkh6z8ug4Zxkw7QfRx1P3VTpqcFZH0');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-tablet pt-xl pb-margin-tablet bg-surface rounded-t-xl -mt-lg flex flex-col justify-end">
+<div class="max-w-3xl mx-auto w-full text-center mb-xl">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary tracking-tight mb-md">
+                    Your Local Lens.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+                    Instantly discover the best places to visit, eat, and explore—all ranked by AI and local experts.
+                </p>
+</div>
+<div class="max-w-md mx-auto w-full flex flex-col gap-sm">
+<button class="w-full bg-secondary-container hover:bg-secondary-fixed transition-colors text-on-secondary-container font-label-md text-label-md py-4 px-6 rounded-xl flex items-center justify-center gap-xs shadow-[0px_4px_20px_rgba(26,26,26,0.06)] group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 400;">
+                        near_me
+                    </span>
+<span>Find My Location</span>
+</button>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-low transition-colors text-primary font-label-md text-label-md py-4 px-6 rounded-xl flex items-center justify-center border border-outline-variant">
+<span>Explore manually.</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

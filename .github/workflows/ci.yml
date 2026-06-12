@@ -1,0 +1,346 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: places
+          POSTGRES_PASSWORD: places
+          POSTGRES_DB: places_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U places -d places_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      ENVIRONMENT: test
+      DATABASE_URL: postgresql+asyncpg://places:places@localhost:5432/places_test
+      REDIS_URL: redis://localhost:6379/0
+      JWT_SECRET_KEY: ci-only-secret-with-enough-length
+      GOOGLE_PLACES_API_KEY: ci-provider-key-not-used
+      OPENAI_API_KEY: ci-ai-key-not-used
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate backend lockfiles
+        working-directory: .
+        run: node scripts/validate-backend-lockfiles.mjs
+      - run: python -m pip install --upgrade pip
+      - run: pip install -c requirements-dev.lock -e ".[dev]"
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: mypy app
+      - run: python -m compileall app tests migrations
+      - run: alembic upgrade head
+      - run: pytest
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate mobile package lock
+        working-directory: .
+        run: node scripts/validate-frontend-lockfiles.mjs mobile
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate admin package lock
+        working-directory: .
+        run: node scripts/validate-frontend-lockfiles.mjs admin
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  production-config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test source artifact validator
+        run: node --test scripts/validate-source-artifacts.test.mjs
+      - name: Validate source artifacts
+        run: node scripts/validate-source-artifacts.mjs
+      - name: Test ignore policy validator
+        run: node --test scripts/validate-ignore-policy.test.mjs
+      - name: Validate ignore policy
+        run: node scripts/validate-ignore-policy.mjs
+      - name: Test architecture docs validator
+        run: node --test scripts/validate-architecture-docs.test.mjs
+      - name: Validate architecture docs
+        run: node scripts/validate-architecture-docs.mjs
+      - name: Test privacy and security docs validator
+        run: node --test scripts/validate-privacy-security-docs.test.mjs
+      - name: Validate privacy and security docs
+        run: node scripts/validate-privacy-security-docs.mjs
+      - name: Test README validator
+        run: node --test scripts/validate-readme.test.mjs
+      - name: Validate README
+        run: node scripts/validate-readme.mjs
+      - name: Test deployment docs validator
+        run: node --test scripts/validate-deployment-docs.test.mjs
+      - name: Validate deployment docs
+        run: node scripts/validate-deployment-docs.mjs
+      - name: Test verification docs validator
+        run: node --test scripts/validate-verification-docs.test.mjs
+      - name: Validate verification docs
+        run: node scripts/validate-verification-docs.mjs
+      - name: Test production readiness audit validator
+        run: node --test scripts/validate-production-readiness-audit.test.mjs
+      - name: Validate production readiness audit
+        run: node scripts/validate-production-readiness-audit.mjs
+      - name: Test Dependabot config validator
+        run: node --test scripts/validate-dependabot-config.test.mjs
+      - name: Validate Dependabot config
+        run: node scripts/validate-dependabot-config.mjs
+      - name: Test CodeQL workflow validator
+        run: node --test scripts/validate-codeql-workflow.test.mjs
+      - name: Validate CodeQL workflow
+        run: node scripts/validate-codeql-workflow.mjs
+      - name: Test release runbook validator
+        run: node --test scripts/validate-release-runbook.test.mjs
+      - name: Validate release runbook
+        run: node scripts/validate-release-runbook.mjs
+      - name: Test PR template validator
+        run: node --test scripts/validate-pr-template.test.mjs
+      - name: Validate PR template
+        run: node scripts/validate-pr-template.mjs
+      - name: Test admin Nginx security config validator
+        run: node --test scripts/validate-admin-nginx-config.test.mjs
+      - name: Validate admin Nginx security config
+        run: node scripts/validate-admin-nginx-config.mjs
+      - name: Test backend security headers validator
+        run: node --test scripts/validate-backend-security-headers.test.mjs
+      - name: Validate backend security headers
+        run: node scripts/validate-backend-security-headers.mjs
+      - name: Test Dockerfile validator
+        run: node --test scripts/validate-dockerfiles.test.mjs
+      - name: Validate Dockerfiles
+        run: node scripts/validate-dockerfiles.mjs
+      - name: Test Docker context validator
+        run: node --test scripts/validate-docker-contexts.test.mjs
+      - name: Validate Docker contexts
+        run: node scripts/validate-docker-contexts.mjs
+      - name: Test CI workflow validator
+        run: node --test scripts/validate-ci-workflow.test.mjs
+      - name: Validate CI workflow
+        run: node scripts/validate-ci-workflow.mjs
+      - name: Test release gate coverage validator
+        run: node --test scripts/validate-release-gate-coverage.test.mjs
+      - name: Validate release gate coverage
+        run: node scripts/validate-release-gate-coverage.mjs
+      - name: Test release gate runner
+        run: node --test scripts/run-release-gates.test.mjs
+      - name: Test Compose security validator
+        run: node --test scripts/validate-compose-security.test.mjs
+      - name: Validate Compose security
+        run: node scripts/validate-compose-security.mjs
+      - name: Test Compose runtime validator
+        run: node --test scripts/validate-compose-runtime.test.mjs
+      - name: Validate Compose runtime
+        run: node scripts/validate-compose-runtime.mjs
+      - name: Test env contract validator
+        run: node --test scripts/validate-env-contract.test.mjs
+      - name: Validate env contract
+        run: node scripts/validate-env-contract.mjs
+      - name: Test backend release-config validator
+        run: node --test scripts/validate-backend-release-config.test.mjs
+      - name: Validate backend release config
+        run: node scripts/validate-backend-release-config.mjs
+      - name: Test observability contract validator
+        run: node --test scripts/validate-observability-contract.test.mjs
+      - name: Validate observability contract
+        run: node scripts/validate-observability-contract.mjs
+      - name: Test analytics contract validator
+        run: node --test scripts/validate-analytics-contract.test.mjs
+      - name: Validate analytics contract
+        run: node scripts/validate-analytics-contract.mjs
+      - name: Test privacy contract validator
+        run: node --test scripts/validate-privacy-contract.test.mjs
+      - name: Validate privacy contract
+        run: node scripts/validate-privacy-contract.mjs
+      - name: Test preferences contract validator
+        run: node --test scripts/validate-preferences-contract.test.mjs
+      - name: Validate preferences contract
+        run: node scripts/validate-preferences-contract.mjs
+      - name: Test AI contract validator
+        run: node --test scripts/validate-ai-contract.test.mjs
+      - name: Validate AI contract
+        run: node scripts/validate-ai-contract.mjs
+      - name: Test provider contract validator
+        run: node --test scripts/validate-provider-contract.test.mjs
+      - name: Validate provider contract
+        run: node scripts/validate-provider-contract.mjs
+      - name: Test place report contract validator
+        run: node --test scripts/validate-place-report-contract.test.mjs
+      - name: Validate place report contract
+        run: node scripts/validate-place-report-contract.mjs
+      - name: Test runtime manifest validator
+        run: node --test scripts/validate-runtime-manifests.test.mjs
+      - name: Validate runtime manifests
+        run: node scripts/validate-runtime-manifests.mjs
+      - name: Test backend readiness validator
+        run: node --test scripts/validate-backend-readiness.test.mjs
+      - name: Validate backend readiness checks
+        run: node scripts/validate-backend-readiness.mjs
+      - name: Test backend worker/scheduler validator
+        run: node --test scripts/validate-backend-worker-scheduler.test.mjs
+      - name: Validate backend worker/scheduler wiring
+        run: node scripts/validate-backend-worker-scheduler.mjs
+      - name: Test backend migration schema validator
+        run: node --test scripts/validate-backend-migration-schema.test.mjs
+      - name: Validate backend migration schema
+        run: node scripts/validate-backend-migration-schema.mjs
+      - name: Test API contract validator
+        run: node --test scripts/validate-api-contract.test.mjs
+      - name: Validate API contract
+        run: node scripts/validate-api-contract.mjs
+      - name: Test discovery ranking contract validator
+        run: node --test scripts/validate-discovery-ranking-contract.test.mjs
+      - name: Validate discovery ranking contract
+        run: node scripts/validate-discovery-ranking-contract.mjs
+      - name: Test itinerary contract validator
+        run: node --test scripts/validate-itinerary-contract.test.mjs
+      - name: Validate itinerary contract
+        run: node scripts/validate-itinerary-contract.mjs
+      - name: Test mobile UI formatter validator
+        run: node --test scripts/validate-mobile-ui-formatters.test.mjs
+      - name: Validate mobile UI formatters
+        run: node scripts/validate-mobile-ui-formatters.mjs
+      - name: Test admin UI schema validator
+        run: node --test scripts/validate-admin-ui-schemas.test.mjs
+      - name: Validate admin UI schemas
+        run: node scripts/validate-admin-ui-schemas.mjs
+      - name: Test backend authz contract validator
+        run: node --test scripts/validate-backend-authz-contract.test.mjs
+      - name: Validate backend authz contract
+        run: node scripts/validate-backend-authz-contract.mjs
+      - name: Test backend rate-limit contract validator
+        run: node --test scripts/validate-backend-rate-limit-contract.test.mjs
+      - name: Validate backend rate-limit contract
+        run: node scripts/validate-backend-rate-limit-contract.mjs
+      - name: Test backend request-limit validator
+        run: node --test scripts/validate-backend-request-limits.test.mjs
+      - name: Validate backend request limits
+        run: node scripts/validate-backend-request-limits.mjs
+      - name: Test backend route response validator
+        run: node --test scripts/validate-backend-route-responses.test.mjs
+      - name: Validate backend route responses
+        run: node scripts/validate-backend-route-responses.mjs
+      - name: Test backend schema contract validator
+        run: node --test scripts/validate-backend-schema-contract.test.mjs
+      - name: Validate backend schema contract
+        run: node scripts/validate-backend-schema-contract.mjs
+      - name: Test Zod strict schema validator
+        run: node --test scripts/validate-zod-strict-schemas.test.mjs
+      - name: Validate Zod strict schemas
+        run: node scripts/validate-zod-strict-schemas.mjs
+      - name: Test secret hygiene validator
+        run: node --test scripts/validate-secret-hygiene.test.mjs
+      - name: Validate secret hygiene
+        run: node scripts/validate-secret-hygiene.mjs
+      - name: Test backend lockfile validator
+        run: node --test scripts/validate-backend-lockfiles.test.mjs
+      - name: Validate backend lockfiles
+        run: node scripts/validate-backend-lockfiles.mjs
+      - name: Test frontend lockfile validator
+        run: node --test scripts/validate-frontend-lockfiles.test.mjs
+      - name: Validate frontend lockfiles
+        run: node scripts/validate-frontend-lockfiles.mjs
+      - name: Test mobile release-config validator
+        run: node --test scripts/validate-mobile-release-config.test.mjs
+      - name: Validate mobile EAS release config
+        run: node scripts/validate-mobile-release-config.mjs
+      - name: Test production smoke script
+        run: node --test scripts/smoke-production-release.test.mjs
+      - name: Validate production smoke script
+        run: node scripts/smoke-production-release.mjs --help
+      - name: Test static architecture rules
+        run: node --test scripts/validate-static-architecture.test.mjs
+      - name: Validate static architecture rules
+        run: node scripts/validate-static-architecture.mjs
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate backend Docker lockfiles
+        run: node scripts/validate-backend-lockfiles.mjs
+      - name: Validate admin Docker package lock
+        run: node scripts/validate-frontend-lockfiles.mjs admin
+      - name: Validate Dockerfiles
+        run: node scripts/validate-dockerfiles.mjs
+      - name: Validate Docker contexts
+        run: node scripts/validate-docker-contexts.mjs
+      - name: Validate Compose security
+        run: node scripts/validate-compose-security.mjs
+      - name: Validate Compose runtime
+        run: node scripts/validate-compose-runtime.mjs
+      - run: docker compose --env-file .env.example config
+      - run: docker compose --env-file .env.example build backend admin

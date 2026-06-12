@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Share Your Lens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001849",
+                        "surface": "#fdf8f8",
+                        "surface-container-low": "#f7f3f2",
+                        "surface-bright": "#fdf8f8",
+                        "on-secondary-container": "#f9f7ff",
+                        "background": "#fdf8f8",
+                        "outline-variant": "#c4c7c7",
+                        "secondary-fixed": "#dae1ff",
+                        "surface-container-high": "#ebe7e6",
+                        "surface-variant": "#e5e2e1",
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#1c1b1b",
+                        "secondary": "#0050cc",
+                        "tertiary-container": "#1a1c1d",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#444748",
+                        "surface-dim": "#ddd9d8",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-on-surface": "#f4f0ef",
+                        "tertiary-fixed-dim": "#c6c6c8",
+                        "on-background": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#474746",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#003fa4",
+                        "inverse-surface": "#313030",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "primary-container": "#1c1b1b",
+                        "surface-tint": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e2e2e4",
+                        "secondary-container": "#0266ff",
+                        "on-tertiary-fixed-variant": "#454749",
+                        "on-tertiary-container": "#838486",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container": "#f1edec",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#858383"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "20px",
+                        "xl": "32px",
+                        "margin-tablet": "40px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .star-rating .material-symbols-outlined { cursor: pointer; color: theme('colors.outline-variant'); transition: color 0.2s; }
+        .star-rating .material-symbols-outlined.active { color: theme('colors.secondary'); font-variation-settings: 'FILL' 1; }
+        .upload-area { border: 2px dashed theme('colors.outline-variant'); transition: border-color 0.3s, background-color 0.3s; }
+        .upload-area:hover, .upload-area.dragover { border-color: theme('colors.secondary'); background-color: theme('colors.surface-container-low'); }
+        /* Hide scrollbar for clean look but allow scrolling */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md sticky top-0 z-50 w-full bg-surface dark:bg-surface flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity p-2 -ml-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">Share Your Lens</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdhlcpcVj6F6Uk9646dDNxhQXZpNbEgAO9bk07K6PiflKNng0zc6lpaZXrTTlZS-wr71F1-uoMHhWl5gRd4iqjuMRgf5e4yvUqbrYQXClcKLdeKrlbyjOVFUoCxfIdzTQb1zIsJbvJauAkSMyck4Exn0PxamqlGvYtwYeJPFB4gn7cnIchJc5GrZWYJsbWwuGT3mvVYWNDlyuzWhNl_5tzV6IUQDrDWGTAETnAVEh0jeCMwfj_L7uYmoJoZFPprxDBgmwR-6aERxA"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-2xl mx-auto px-margin-mobile md:px-margin-tablet pt-lg flex flex-col gap-xl">
+<!-- Image Uploader -->
+<section class="flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Visuals</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Upload your best shots. High-quality imagery helps others feel the destination.</p>
+<div class="upload-area rounded-xl p-xl flex flex-col items-center justify-center text-center gap-4 cursor-pointer" id="drop-zone">
+<span class="material-symbols-outlined text-4xl text-outline">add_photo_alternate</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Drag &amp; drop or click to upload</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">JPEG, PNG up to 10MB</p>
+</div>
+<input accept="image/*" class="hidden" id="file-input" multiple="" type="file"/>
+</div>
+<!-- Preview Area (Hidden by default) -->
+<div class="hidden grid grid-cols-3 gap-sm mt-sm" id="preview-container">
+<!-- Previews injected via JS -->
+</div>
+</section>
+<!-- Rating System -->
+<section class="flex flex-col gap-md bg-surface-container-low p-md rounded-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Ratings</h2>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Vibe</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Atmosphere and energy</span>
+</div>
+<div class="star-rating flex gap-1" data-category="vibe">
+<span class="material-symbols-outlined text-2xl" data-value="1">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="2">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="3">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="4">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="5">star</span>
+</div>
+</div>
+<hr class="border-outline-variant/30"/>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Quality</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Service, amenities, value</span>
+</div>
+<div class="star-rating flex gap-1" data-category="quality">
+<span class="material-symbols-outlined text-2xl" data-value="1">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="2">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="3">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="4">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="5">star</span>
+</div>
+</div>
+<hr class="border-outline-variant/30"/>
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Safety</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Comfort and security</span>
+</div>
+<div class="star-rating flex gap-1" data-category="safety">
+<span class="material-symbols-outlined text-2xl" data-value="1">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="2">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="3">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="4">star</span>
+<span class="material-symbols-outlined text-2xl" data-value="5">star</span>
+</div>
+</div>
+</section>
+<!-- The Local Tip -->
+<section class="flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">The Local Tip</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Share that one detail tourists always miss. Keep it concise and actionable.</p>
+<div class="relative">
+<textarea class="w-full bg-[#F5F5F7] border-0 rounded-xl p-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-secondary placeholder:text-outline resize-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] min-h-[120px]" id="tip-input" maxlength="300" placeholder="e.g., The best table is on the second floor terrace right at sunset. Ask for Maria."></textarea>
+<div class="absolute bottom-md right-md font-label-sm text-label-sm text-on-surface-variant">
+<span id="char-count">0</span>/300
+                </div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 right-0 p-margin-mobile md:p-margin-tablet bg-surface/90 backdrop-blur-md border-t border-outline-variant/20 flex justify-center z-40">
+<button class="w-full max-w-2xl bg-[#0050cc] text-white font-label-md text-label-md py-4 px-lg rounded-[16px] hover:opacity-90 active:scale-[0.98] transition-all shadow-[0px_4px_20px_rgba(26,26,26,0.15)] flex justify-center items-center gap-2">
+<span>Post Contribution</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+<script>
+        // Star Rating Logic
+        document.querySelectorAll('.star-rating').forEach(group => {
+            const stars = group.querySelectorAll('.material-symbols-outlined');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const value = parseInt(star.getAttribute('data-value'));
+                    stars.forEach(s => {
+                        if (parseInt(s.getAttribute('data-value')) <= value) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                });
+                
+                // Hover effects
+                star.addEventListener('mouseenter', () => {
+                     const value = parseInt(star.getAttribute('data-value'));
+                     stars.forEach(s => {
+                         if(parseInt(s.getAttribute('data-value')) <= value && !s.classList.contains('active')) {
+                             s.style.color = 'theme("colors.secondary")';
+                             s.style.opacity = '0.5';
+                         }
+                     });
+                });
+                
+                star.addEventListener('mouseleave', () => {
+                    stars.forEach(s => {
+                        if(!s.classList.contains('active')) {
+                            s.style.color = '';
+                            s.style.opacity = '';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Textarea Character Count
+        const tipInput = document.getElementById('tip-input');
+        const charCount = document.getElementById('char-count');
+        tipInput.addEventListener('input', () => {
+            charCount.textContent = tipInput.value.length;
+        });
+
+        // Drag and Drop File Upload Simulation
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const previewContainer = document.getElementById('preview-container');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                previewContainer.classList.remove('hidden');
+                // Simulate adding a preview block
+                Array.from(files).slice(0, 3).forEach(file => { // Limit to 3 for demo
+                    const previewBlock = document.createElement('div');
+                    previewBlock.className = 'aspect-square rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden relative group';
+                    previewBlock.innerHTML = `
+                        <span class="material-symbols-outlined text-outline-variant">image</span>
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer">
+                            <span class="material-symbols-outlined text-white">delete</span>
+                        </div>
+                    `;
+                    previewContainer.appendChild(previewBlock);
+                });
+                dropZone.querySelector('p.font-label-md').textContent = `${files.length} file(s) selected`;
+            }
+        }
+    </script>
+</body></html>

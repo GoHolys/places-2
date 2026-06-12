@@ -1,0 +1,1 @@
+export const LOCAL_STORAGE_VALUE_MAX_CHARS = 2_000_000;

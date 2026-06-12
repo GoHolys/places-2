@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Local - Discover</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Setup -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "error-container": "#ffdad6",
+                            "secondary-fixed": "#dae1ff",
+                            "on-tertiary-fixed": "#1a1c1d",
+                            "surface-variant": "#e5e2e1",
+                            "surface-container-lowest": "#ffffff",
+                            "on-surface-variant": "#444748",
+                            "on-secondary-fixed-variant": "#003fa4",
+                            "on-secondary": "#ffffff",
+                            "on-primary": "#ffffff",
+                            "inverse-primary": "#c8c6c5",
+                            "on-secondary-container": "#f9f7ff",
+                            "background": "#fdf8f8",
+                            "outline-variant": "#c4c7c7",
+                            "primary-container": "#1c1b1b",
+                            "surface-tint": "#5f5e5e",
+                            "on-tertiary-container": "#838486",
+                            "secondary-fixed-dim": "#b3c5ff",
+                            "on-primary-fixed-variant": "#474746",
+                            "surface-bright": "#fdf8f8",
+                            "inverse-on-surface": "#f4f0ef",
+                            "tertiary-fixed": "#e2e2e4",
+                            "on-primary-fixed": "#1c1b1b",
+                            "secondary-container": "#0266ff",
+                            "on-tertiary-fixed-variant": "#454749",
+                            "on-error-container": "#93000a",
+                            "on-error": "#ffffff",
+                            "secondary": "#0050cc",
+                            "surface": "#fdf8f8",
+                            "tertiary": "#000000",
+                            "primary-fixed-dim": "#c8c6c5",
+                            "on-tertiary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "surface-container-highest": "#e5e2e1",
+                            "surface-container-high": "#ebe7e6",
+                            "primary": "#000000",
+                            "primary-fixed": "#e5e2e1",
+                            "on-background": "#1c1b1b",
+                            "surface-container-low": "#f7f3f2",
+                            "outline": "#747878",
+                            "inverse-surface": "#313030",
+                            "on-secondary-fixed": "#001849",
+                            "surface-container": "#f1edec",
+                            "on-surface": "#1c1b1b",
+                            "tertiary-fixed-dim": "#c6c6c8",
+                            "on-primary-container": "#858383",
+                            "tertiary-container": "#1a1c1d",
+                            "surface-dim": "#ddd9d8"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "lg": "24px",
+                            "gutter": "16px",
+                            "base": "4px",
+                            "xs": "4px",
+                            "md": "16px",
+                            "margin-mobile": "20px",
+                            "margin-tablet": "40px",
+                            "sm": "8px",
+                            "xl": "32px"
+                    },
+                    "fontFamily": {
+                            "display-lg": ["Inter", "sans-serif"],
+                            "body-md": ["Inter", "sans-serif"],
+                            "headline-md": ["Inter", "sans-serif"],
+                            "headline-lg": ["Inter", "sans-serif"],
+                            "body-lg": ["Inter", "sans-serif"],
+                            "headline-lg-mobile": ["Inter", "sans-serif"],
+                            "label-md": ["Inter", "sans-serif"],
+                            "label-sm": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                            "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide scrollbar for horizontal scrolling elements */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-32">
+<!-- TopAppBar Component -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full w-full">
+<div class="flex items-center gap-2 text-primary dark:text-on-primary-fixed hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">location_on</span>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary dark:text-on-primary-fixed tracking-tight">The Local</h1>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden hover:opacity-80 transition-opacity cursor-pointer">
+<div class="w-full h-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">person</span>
+</div>
+</div>
+</header>
+<!-- Location Context -->
+<section class="px-margin-mobile py-2 flex items-center justify-between mb-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase mb-1">Current Location</p>
+<button class="flex items-center gap-1 font-headline-md text-headline-md text-primary">
+                Trastevere, Rome
+                <span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary bg-surface-container-lowest shadow-[0px_4px_20px_rgba(26,26,26,0.06)] hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</section>
+<!-- Category Chips -->
+<nav class="flex overflow-x-auto gap-3 px-margin-mobile pb-6 pt-2 no-scrollbar">
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full font-label-md text-label-md whitespace-nowrap shadow-[0px_4px_20px_rgba(26,26,26,0.06)] transition-transform active:scale-95">All</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-5 py-2 rounded-full font-label-md text-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Eat</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-5 py-2 rounded-full font-label-md text-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Explore</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-5 py-2 rounded-full font-label-md text-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Photo Spots</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-5 py-2 rounded-full font-label-md text-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Hidden Gems</button>
+</nav>
+<!-- Main Feed -->
+<main class="flex flex-col gap-6">
+<!-- Editorial Card 1 -->
+<article class="mx-margin-mobile bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(26,26,26,0.06)] overflow-hidden relative group cursor-pointer">
+<div class="h-[400px] w-full relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking, sun-drenched cobblestone alleyway in Rome, Italy, captured in a modern minimalist editorial style. The scene is illuminated by soft, high-key natural light typical of a bright light mode aesthetic. Warm ochre and terracotta building facades contrast beautifully with deep, crisp shadows and pristine white architectural details. The atmosphere is vibrant yet serene, inviting the viewer into an authentic, upscale hyper-local travel experience without visual clutter." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcCrJ7O5QvaB083fuvdWoosN1hgpPWeSv9EtnWulFJfcZL95m8SiqjVwvLybsgwXfm146R9eXvAQiX7ObzvcJpWZSrI7AhnBNmUDTGEVwC9Uc-otc3fPnqmQwCOmDNvw7MHpV4iWUWX6diUxEvXahGYniOLGuhervUuAUt58Jbr4oxO7grFQ9igd06Xe-09uSl_onYCGbpdWJ6lYKwhN8m5hVYIzJ7tTNgCfzAspKIy1gtorB9LIhYGRg8Evu24elEf3A6kyQIbEg');">
+</div>
+<!-- Subtle ambient gradient for text readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<!-- Floating Tags -->
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="bg-secondary text-on-secondary px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-md backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        98% Match
+                    </div>
+<div class="bg-surface-container-lowest/90 text-primary px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[14px]">directions_walk</span>
+                        5 min
+                    </div>
+</div>
+<!-- Heart Action -->
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface-container-lowest/90 backdrop-blur-md rounded-full flex items-center justify-center text-primary shadow-md hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<!-- Content Area -->
+<div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Da Enzo al 29</h2>
+<div class="bg-black/20 backdrop-blur-md rounded-lg p-3 border border-white/10">
+<p class="font-body-md text-body-md leading-snug">
+<span class="font-bold text-secondary-fixed">Why you'll love it:</span> 
+                            An authentic Roman institution tucked behind vines. Essential carbonara and a lively, intimate atmosphere that defines Trastevere nights.
+                        </p>
+</div>
+</div>
+</div>
+</article>
+<!-- Trending Section Carousel -->
+<section class="mt-4 mb-2">
+<div class="px-margin-mobile mb-4 flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">What's happening now</h3>
+<button class="font-label-sm text-label-sm text-secondary hover:underline">View all</button>
+</div>
+<div class="flex overflow-x-auto gap-4 px-margin-mobile pb-4 no-scrollbar snap-x">
+<!-- Carousel Item 1 -->
+<div class="min-w-[260px] snap-center bg-surface-container-lowest border border-outline-variant/30 rounded-[16px] p-3 shadow-[0px_4px_20px_rgba(26,26,26,0.06)] cursor-pointer group">
+<div class="h-32 rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="A sophisticated, close-up shot of an elegant Aperol Spritz resting on a sleek white marble cafe table in a Roman piazza. The modern minimalist composition uses generous white space and high-key, luminous daylight. A soft, ambient shadow grounds the glass, while the vibrant orange of the cocktail provides a striking contrast against the clean, light-mode background. The mood is upscale, relaxed, and perfectly curated for a high-end digital travel magazine." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQP30fqDYZWN_kJUsqWJ7D2UCl_IeaOV9zYwtwQAAOpdDqHgzdah9OISfL8ptRSiGIPm7Bm3z9cF0tHaXfgeSQgRvDoUc1MhFAzw4EHournhwlRoR-qcERwg2gDKX2jyeOWLhaimyqyn7U26filZk3X8hIkdAqafCF0-NdmlsHt3bcKZDSwUkquiZ34e_0LqLVYUGJP6WFM0ckj6VIMdXHX2F7YotHVthr2hJZR0fpAUJRWHFXVnLsjETCzUk3Uu7IPsfGky4oGuM');">
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300"></div>
+<div class="absolute bottom-2 left-2 bg-error text-on-error px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">local_fire_department</span> Trending
+                         </div>
+</div>
+<h4 class="font-label-md text-label-md text-primary line-clamp-1">Aperitivo at Piazza Trilussa</h4>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Starting in 15 mins
+                    </p>
+</div>
+<!-- Carousel Item 2 -->
+<div class="min-w-[260px] snap-center bg-surface-container-lowest border border-outline-variant/30 rounded-[16px] p-3 shadow-[0px_4px_20px_rgba(26,26,26,0.06)] cursor-pointer group">
+<div class="h-32 rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="A highly curated, editorial-style photograph of a local artisan gelato stand set against a pristine, whitewashed wall. The lighting is bright and diffuse, emblematic of a modern light-mode interface design. Soft, tonal shadows add depth without cluttering the minimalist aesthetic. Pops of pastel colors from the gelato tubs contrast beautifully with the stark, clean surroundings, evoking a sense of refined, hyper-local discovery." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVRPa8VzPsGofdQfayEnBNYnfJndLJTV_l2aTsqueMGju2ApEkQezvsVa_TcgxeZ1glvNyEb67bPuzLCUszw5OeT1aBClvF8uBQrKg7LeW4Y2mNpdhrkXOS6CFRC7-v3mrknP0sXM4TNx2GsBnX6AdumM9JqzeZw40ZqKXtF77WsmAnt9O_DmBx6AdBGGMQBjStvPDUwbSXib5wZxFLKyvXnUD1g5Y6twYokFlnuHcY-Yrvi8I2vWKQdAZgpeqb2pUNFAAftaNk3M');">
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300"></div>
+</div>
+<h4 class="font-label-md text-label-md text-primary line-clamp-1">Secret Gelato Tasting</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span> 4 spots left
+                    </p>
+</div>
+</div>
+</section>
+<!-- Editorial Card 2 -->
+<article class="mx-margin-mobile mb-8 bg-surface-container-lowest rounded-[16px] shadow-[0px_4px_20px_rgba(26,26,26,0.06)] overflow-hidden relative group cursor-pointer">
+<div class="h-[400px] w-full relative">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An expansive, high-resolution architectural shot of a serene courtyard inside an ancient Roman palazzo. The composition embraces modern minimalism, utilizing the fluid grid of the building's columns to create generous white space. Bathed in soft, high-key ambient lighting typical of an elevated light-mode design, the scene features subtle inset shadows and a refined color palette of warm stone and lush green foliage. It exudes expert curation and quiet sophistication." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz9gm4BP03iTZKdcBH3-qwzjuckuv5G_jiGdYib5vf1g4vQOFOMDrWY-XMZ_91z-nOBQ5wipVSE-CJoCIr9b7o1jXoRh4Azb29_MyCoZg7IGRbakDAhAfXMBx29WmHGO2YyYKrY66G-TUECi5l5gIZ7dYlcdNNBwaJ6HX9CL91JbK1aR_fRXBHn99B9otiJPCOlxY0SeIcOFMPvEUnOIgpxP5NRVCX1V-nUThxX5N6i27yZ8v0sjcRe-gb3LauHGJ-nAx7BYM5Cdg');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="bg-secondary text-on-secondary px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-md backdrop-blur-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        92% Match
+                    </div>
+<div class="bg-surface-container-lowest/90 text-primary px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[14px]">directions_walk</span>
+                        12 min
+                    </div>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-surface-container-lowest/90 backdrop-blur-md rounded-full flex items-center justify-center text-primary shadow-md hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Villa Farnesina</h2>
+<div class="bg-black/20 backdrop-blur-md rounded-lg p-3 border border-white/10">
+<p class="font-body-md text-body-md leading-snug">
+<span class="font-bold text-secondary-fixed">Why you'll love it:</span> 
+                            Escape the crowds to admire breathtaking Renaissance frescoes by Raphael in a tranquil, perfectly preserved riverside villa.
+                        </p>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl bg-white dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(26,26,26,0.06)] shadow-xl z-50">
+<ul class="flex justify-around items-center mx-auto w-full">
+<!-- Active State: Home -->
+<li>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 active:scale-90 transition-all duration-150 hover:opacity-100 p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+</li>
+<!-- Inactive State: Discover -->
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all active:scale-90 duration-150 p-2" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Discover</span>
+</a>
+</li>
+<!-- Inactive State: Saved -->
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all active:scale-90 duration-150 p-2" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</a>
+</li>
+<!-- Inactive State: Profile -->
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all active:scale-90 duration-150 p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+</body></html>

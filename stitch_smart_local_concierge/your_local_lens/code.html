@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Local Lens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-bright": "#fdf8f8",
+                "on-secondary": "#ffffff",
+                "on-background": "#1c1b1b",
+                "inverse-on-surface": "#f4f0ef",
+                "primary-container": "#1c1b1b",
+                "surface-container-lowest": "#ffffff",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container-highest": "#e5e2e1",
+                "on-tertiary-container": "#838486",
+                "error": "#ba1a1a",
+                "tertiary-fixed": "#e2e2e4",
+                "surface-container-low": "#f7f3f2",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed": "#1a1c1d",
+                "on-surface": "#1c1b1b",
+                "on-surface-variant": "#444748",
+                "on-primary-fixed": "#1c1b1b",
+                "tertiary-container": "#1a1c1d",
+                "on-error": "#ffffff",
+                "outline-variant": "#c4c7c7",
+                "outline": "#747878",
+                "inverse-primary": "#c8c6c5",
+                "secondary-fixed": "#dae1ff",
+                "secondary-fixed-dim": "#b3c5ff",
+                "on-primary-container": "#858383",
+                "inverse-surface": "#313030",
+                "primary": "#000000",
+                "surface-dim": "#ddd9d8",
+                "on-secondary-fixed-variant": "#003fa4",
+                "secondary-container": "#0266ff",
+                "surface-container-high": "#ebe7e6",
+                "on-primary-fixed-variant": "#474746",
+                "on-tertiary-fixed-variant": "#454749",
+                "secondary": "#0050cc",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#001849",
+                "tertiary": "#000000",
+                "surface": "#fdf8f8",
+                "primary-fixed": "#e5e2e1",
+                "surface-variant": "#e5e2e1",
+                "surface-tint": "#5f5e5e",
+                "on-secondary-container": "#f9f7ff",
+                "background": "#fdf8f8",
+                "tertiary-fixed-dim": "#c6c6c8",
+                "surface-container": "#f1edec",
+                "primary-fixed-dim": "#c8c6c5"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "lg": "24px",
+                "margin-mobile": "20px",
+                "md": "16px",
+                "sm": "8px",
+                "margin-tablet": "40px",
+                "xl": "32px",
+                "base": "4px",
+                "xs": "4px"
+        },
+        "fontFamily": {
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "headline-lg": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "display-lg": ["Inter"]
+        },
+        "fontSize": {
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright text-on-surface font-body-md min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 bg-surface dark:bg-surface flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full flat no shadows">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" style="font-variation-settings: 'FILL' 0; font-size: 24px;">location_on</span>
+<h1 class="font-display-lg text-headline-lg-mobile text-primary dark:text-on-primary-fixed tracking-tight hover:opacity-80 transition-opacity">The Local</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmHkG-y3b3_x8ugojJBi6d7ix0Mr6qJb39Y553WoKu-nqP2NxuY4NiWnZeJ-d-r43Na7jhLdZC_IcDmiJk8Oysb2Igvb7H2Dmx9naWT7IaNvnWGkhv250g6JF8OrIezhTrAaofd0dMiZR8cJzdwfsBvqJ6YOl4hqtnDZhZdi5Etw6Llxu1b3NJY0wDBXOph49beYyG-b2ti3YWQNiu9rSLiqCUgyv3QEuemBM1d2e91hU-LBCv1hfD_vF2k_cLaLoZu8VmkWehzUs"/>
+</div>
+</header>
+<main class="flex-grow flex flex-col px-margin-mobile md:px-margin-tablet pt-xl space-y-xl md:max-w-3xl md:mx-auto w-full">
+<!-- Header Section -->
+<section class="space-y-sm">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Your Local Lens</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Customize how we curate the world for you.</p>
+</section>
+<!-- AI Sharpening Status -->
+<section class="bg-surface-container-low rounded-xl p-lg flex flex-col space-y-md shadow-[0px_4px_20px_rgba(26,26,26,0.06)]">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">tune</span>
+            Sharpening your Lens
+        </h3>
+<span class="font-label-md text-label-md text-secondary">75% Tuned</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">We're learning your preferences. Complete more profile sections to get better recommendations.</p>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 75%;"></div>
+</div>
+</section>
+<!-- Travel Persona -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-surface">Travel Persona</h3>
+<button class="font-label-sm text-label-sm text-secondary hover:underline">Take Quiz</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Persona Card 1 (Active) -->
+<div class="relative bg-surface-container-lowest border border-secondary rounded-xl p-md flex flex-col items-center justify-center space-y-sm cursor-pointer shadow-[0px_4px_20px_rgba(26,26,26,0.06)] overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/5 opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+<span class="font-label-md text-label-md text-primary text-center">The Architect</span>
+<div class="absolute top-2 right-2 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 16px;">check_circle</span>
+</div>
+</div>
+<!-- Persona Card 2 -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center space-y-sm cursor-pointer hover:border-outline transition-colors overflow-hidden group">
+<div class="absolute inset-0 bg-surface-container-low opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-on-surface-variant text-4xl relative z-10">restaurant</span>
+<span class="font-label-md text-label-md text-on-surface relative z-10 text-center">The Foodie</span>
+</div>
+<!-- Persona Card 3 -->
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center space-y-sm cursor-pointer hover:border-outline transition-colors overflow-hidden group">
+<div class="absolute inset-0 bg-surface-container-low opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-on-surface-variant text-4xl relative z-10">directions_walk</span>
+<span class="font-label-md text-label-md text-on-surface relative z-10 text-center">The Flâneur</span>
+</div>
+</div>
+</section>
+<!-- Pace & Budget Sliders/Chips -->
+<section class="space-y-xl">
+<!-- Pace -->
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pace of Travel</h3>
+<div class="flex justify-between items-center w-full relative h-12">
+<div class="absolute top-1/2 left-0 right-0 h-1 bg-surface-container-highest -translate-y-1/2 rounded-full"></div>
+<!-- Nodes -->
+<div class="w-3 h-3 bg-secondary rounded-full relative z-10 shadow-sm"></div>
+<div class="w-3 h-3 bg-surface-container-highest rounded-full relative z-10 cursor-pointer"></div>
+<div class="w-3 h-3 bg-surface-container-highest rounded-full relative z-10 cursor-pointer"></div>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Slow &amp; Immersive</span>
+<span>Balanced</span>
+<span>Fast &amp; Comprehensive</span>
+</div>
+</div>
+<!-- Budget -->
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Budget Style</h3>
+<div class="flex flex-wrap gap-sm">
+<button class="px-4 py-2 rounded-full border border-secondary bg-secondary/5 text-primary font-label-md text-label-md transition-colors">Local Secrets</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">Mid-Range Comfort</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">Curated Luxury</button>
+</div>
+</div>
+</section>
+<!-- Interests -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Core Interests</h3>
+<div class="flex flex-wrap gap-sm">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-xs">
+                Photography <span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-xs">
+                Modern Art <span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-xs">
+                Coffee Culture <span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<button class="px-4 py-2 rounded-full border border-dashed border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Interest
+            </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 bg-white dark:bg-inverse-surface shadow-xl fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center mx-auto">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all w-16 h-12">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all w-16 h-12">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Discover</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all w-16 h-12">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 hover:opacity-100 transition-all Active: scale-90 transition-all duration-150 w-16 h-12">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Guides - The Local</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001849",
+                      "surface": "#fdf8f8",
+                      "surface-container-low": "#f7f3f2",
+                      "surface-bright": "#fdf8f8",
+                      "on-secondary-container": "#f9f7ff",
+                      "background": "#fdf8f8",
+                      "outline-variant": "#c4c7c7",
+                      "secondary-fixed": "#dae1ff",
+                      "surface-container-high": "#ebe7e6",
+                      "surface-variant": "#e5e2e1",
+                      "outline": "#747878",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c8c6c5",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#1c1b1b",
+                      "secondary": "#0050cc",
+                      "tertiary-container": "#1a1c1d",
+                      "tertiary": "#000000",
+                      "on-surface-variant": "#444748",
+                      "surface-dim": "#ddd9d8",
+                      "primary-fixed": "#e5e2e1",
+                      "inverse-on-surface": "#f4f0ef",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "on-background": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#474746",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-surface": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#003fa4",
+                      "inverse-surface": "#313030",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "primary-container": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e2e2e4",
+                      "secondary-container": "#0266ff",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "on-tertiary-container": "#838486",
+                      "on-secondary": "#ffffff",
+                      "primary": "#000000",
+                      "surface-container": "#f1edec",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#858383"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "margin-mobile": "20px",
+                      "xl": "32px",
+                      "margin-tablet": "40px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Ambient shadow for level 2 depth */
+        .ambient-shadow {
+            box-shadow: 0px 4px 20px rgba(26, 26, 26, 0.06);
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-surface font-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full">
+<div class="flex items-center gap-md">
+<span aria-hidden="true" class="material-symbols-outlined text-primary dark:text-on-primary-fixed text-2xl">location_on</span>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary dark:text-on-primary-fixed tracking-tight">The Local</h1>
+</div>
+<!-- Desktop Nav Cluster -->
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:opacity-80 transition-opacity font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:opacity-80 transition-opacity font-label-md text-label-md" href="#">Discover</a>
+<a class="text-primary dark:text-on-primary-fixed hover:opacity-80 transition-opacity font-label-md text-label-md border-b-2 border-primary pb-1" href="#">Saved</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:opacity-80 transition-opacity font-label-md text-label-md" href="#">Profile</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-tablet py-xl">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Saved Guides</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Your curated collections for offline access.</p>
+</div>
+<button class="hidden md:flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-xl font-label-md text-label-md hover:bg-on-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New City
+            </button>
+</div>
+<!-- Collections Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1: Tokyo -->
+<div class="group relative rounded-xl overflow-hidden ambient-shadow bg-surface-container-lowest">
+<div class="h-48 relative w-full bg-surface-dim">
+<img alt="Tokyo skyline at night" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4urTQ_oqHj87W-IiIFCVrGyV9asYAKrHnVxwDjlPpZNo1Gxwj3ZGI5iwTAzx_W9BGsJoOsvCZQaR9UDtg-bm_KnvGaZDNZrfv6t6PQt1LBShVSCDMlmQOqKIXAyaF6P-LPkuG9WDbqeoQyilNS_ZHmB8XnphlSURvWVKfAdHhQnXJQrOB15ok9hBgEFZVIE_bh7cWkhJE7mXxIB4IYNs-b-igaUTFNZClU1EkMa3c1frmcPK0K3KuFBq7mO_Gi5Y3KwN-v5LssPo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-md left-md right-md flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-primary">Tokyo</h3>
+<span class="material-symbols-outlined text-on-primary fill">bookmark</span>
+</div>
+</div>
+<div class="p-md">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">12 places saved • 3 itineraries</p>
+<div class="flex justify-between items-center bg-surface-container-low rounded-lg p-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">cloud_download</span>
+<span class="font-label-md text-label-md text-on-surface">Available Offline</span>
+</div>
+<!-- Toggle -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-on-primary border-4 appearance-none cursor-pointer border-secondary bg-secondary outline-none checked:right-0 checked:border-secondary transition-all duration-200" id="toggle1" name="toggle" style="right: 0;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-secondary cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Paris -->
+<div class="group relative rounded-xl overflow-hidden ambient-shadow bg-surface-container-lowest">
+<div class="h-48 relative w-full bg-surface-dim">
+<img alt="Paris streets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDbKmXO2dotqeews2_SfemK45vB3yhQIBFqlf6egliHIPv6Ol2q1g6MMyAhMhDj_tQz5LEPeGmfUUm3w7zgFMxEx8VYN5UWjv8Qwk2uteYo6OvpNU2IZylYldC24xTdwN5ioDDpNBZz1kmgiltmjTcaNQYWLUQWNNw6f6iJcL13y9MpAJZpyR37Z_8UnB3sHuN6Ri1U4jdwwnXMd4Tldg1q87iAC1XwHBGCC3x0_0kbpYIuquInS9gN0IEdtN4a6eaeTVyHRKzyp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-md left-md right-md flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-on-primary">Paris</h3>
+<span class="material-symbols-outlined text-on-primary fill">bookmark</span>
+</div>
+</div>
+<div class="p-md">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">8 places saved • 1 itinerary</p>
+<div class="flex justify-between items-center bg-surface-container-low rounded-lg p-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">cloud_off</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Download for offline</span>
+</div>
+<!-- Toggle -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-on-primary border-4 appearance-none cursor-pointer border-surface-variant bg-surface-variant outline-none transition-all duration-200" id="toggle2" name="toggle" style="left: 0; border-color: #e5e2e1;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Add New Card (Tablet/Desktop) -->
+<div class="hidden md:flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-low/50 min-h-[300px] cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-outline text-[48px] mb-sm">add_circle</span>
+<p class="font-label-md text-label-md text-on-surface">Start a new guide</p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Mobile Only) -->
+<button class="md:hidden fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-full ambient-shadow flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-[0px_4px_20px_rgba(26,26,26,0.06)] fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 flex justify-around items-center mx-auto z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 p-2 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined fill mb-1">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple toggle logic for styling
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const isChecked = e.target.checked;
+                const container = e.target.closest('.bg-surface-container-low');
+                const icon = container.querySelector('.material-symbols-outlined');
+                const text = container.querySelector('.text-label-md');
+                
+                if (isChecked) {
+                    e.target.style.right = '0';
+                    e.target.style.left = 'auto';
+                    e.target.classList.replace('border-surface-variant', 'border-secondary');
+                    e.target.nextElementSibling.classList.replace('bg-surface-variant', 'bg-secondary');
+                    
+                    icon.textContent = 'cloud_download';
+                    icon.classList.replace('text-on-surface-variant', 'text-secondary');
+                    text.textContent = 'Available Offline';
+                    text.classList.replace('text-on-surface-variant', 'text-on-surface');
+                } else {
+                    e.target.style.left = '0';
+                    e.target.style.right = 'auto';
+                    e.target.classList.replace('border-secondary', 'border-surface-variant');
+                    e.target.nextElementSibling.classList.replace('bg-secondary', 'bg-surface-variant');
+                    
+                    icon.textContent = 'cloud_off';
+                    icon.classList.replace('text-secondary', 'text-on-surface-variant');
+                    text.textContent = 'Download for offline';
+                    text.classList.replace('text-on-surface', 'text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>

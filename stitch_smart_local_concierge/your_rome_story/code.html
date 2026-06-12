@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trip Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#0266ff",
+                      "on-secondary-fixed": "#001849",
+                      "primary-fixed": "#e5e2e1",
+                      "outline": "#747878",
+                      "primary": "#000000",
+                      "on-secondary-fixed-variant": "#003fa4",
+                      "secondary-fixed": "#dae1ff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "primary-container": "#1c1b1b",
+                      "inverse-surface": "#313030",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f7f3f2",
+                      "inverse-on-surface": "#f4f0ef",
+                      "on-tertiary-container": "#838486",
+                      "on-error": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "inverse-primary": "#c8c6c5",
+                      "outline-variant": "#c4c7c7",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#ddd9d8",
+                      "surface-container-high": "#ebe7e6",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#0050cc",
+                      "on-surface": "#1c1b1b",
+                      "tertiary": "#000000",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "on-primary-fixed-variant": "#474746",
+                      "on-secondary-container": "#f9f7ff",
+                      "surface-container-highest": "#e5e2e1",
+                      "tertiary-fixed": "#e2e2e4",
+                      "surface-container": "#f1edec",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "on-surface-variant": "#444748",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#1a1c1d",
+                      "surface-bright": "#fdf8f8",
+                      "on-primary-container": "#858383",
+                      "background": "#fdf8f8",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-variant": "#e5e2e1",
+                      "primary-fixed-dim": "#c8c6c5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "base": "4px",
+                      "margin-tablet": "40px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            font-family: theme('fontFamily.body-md');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary dark:text-on-primary-fixed tracking-tight">The Local</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB52QzwIvFVUbX1l9T6nKxXfZSaeyw7zBJ_RJZ4rwemppqjvy0Moesp0kqnevsam4UB_LhDHP1dhjusiXixUlpUvdObV4U8C8HMMAbXTc74FMr3ouSJl9G23LULKhznsu16XDMkDEqeWZFytF9gOhXH_y6jlpTqIAVT1w2sRkDYDiGybZPwx9drPN6VwBPhDW1XuoTgLq972HbpSZrufUE1Yse31ORI8eN-j9-Pb8Wk_LL95L8hX1wNwEBuIHChZK7FzWkiSiEHrxU"/>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-margin-mobile md:px-margin-tablet pt-lg">
+<!-- Digital Postcard Collage -->
+<section class="mb-xl relative rounded-xl overflow-hidden bg-surface-container-low shadow-[0px_4px_20px_rgba(26,26,26,0.06)]">
+<div class="grid grid-cols-2 gap-1 p-2 md:grid-cols-3 md:gap-2 md:p-4 h-[530px] min-h-[400px]">
+<div class="col-span-2 row-span-2 relative rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, wide-angle shot of the Colosseum in Rome during golden hour. The ancient stone glows warmly against a soft, pastel sunset sky. The perspective emphasizes the monumental scale of the architecture, conveying a sense of timeless awe. The style is modern, editorial, and sophisticated, reflecting a high-end travel aesthetic. High contrast, sharp focus on the stonework." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdGHgVAu_8VEyUr96MgcEo6V2uZes1_wX0pYT-rh1lAT9zefgev6bKh6f92RM2SGaRqJgZTtilTm_sdG8eTYqkdasCeRk7zbpC3GJXC0OjxnAyU1A0GFJz-AcPSDnlZrhDSNwZJAy2sc_sAR3cxl7HAIpFf2RVjniKazc_SeZHMhfUul3_0CyK7D27gZTwgFclu2keGkPA8I8UDhC_o-CTcDeylIvkOlAJgyDD_GUKErTxkcyXxSwu4CSPc0bK1UEEjl1jaDI9jJc"/>
+</div>
+<div class="relative rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, highly stylized shot of authentic Italian pasta, perhaps cacio e pepe, served on a beautifully textured ceramic plate at a rustic yet elegant outdoor table in Rome. Soft, diffused daylight highlights the steam and texture of the dish. The background is slightly blurred, hinting at an intimate cobblestone street setting. Editorial food photography style, clean and appetizing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAirs4614DMkX4VPEDVaR7oyd5A0EeYGb_-inIU69gA0eTheI0jrRDqKw4q1ybNaP-ARMPLuxgwi5wamUPpglv8eJcz5JMI7RSgAFzplanIH1l5x7teaJ6VpY_Ue-tKL8sqVP83ptybMc_7tn-t5YnRt9oh0IsAVWFLFzPQoDMP4Duw3FJGaM68QE8_EoNHUaU0Y_VOTjg2btngsUfAt5VxDseJn0YMrgNVz3Wmu7ZQ6gn5qyh89DFkVYg-1bGeBsAbZPEOYSLpQJg"/>
+</div>
+<div class="relative rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A low-angle view looking up a narrow, picturesque cobblestone alleyway in Trastevere, Rome. Warm, golden sunlight filters down between ochre-colored buildings adorned with cascading green ivy. The scene feels intimate, authentic, and hidden, evoking a sense of discovery. The lighting is moody and romantic, consistent with a premium travel magazine editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDypq8MAEy11PEErdnTOZC4BpFXwV1F7fZcoUD2Oa6dA7L0k7G3Aes6rKv0srovwP5A0Z8f0E8MWYnJnDnturDNslJXT-RkIwC0fHevdNWrI4mQvKtAxhBt6YYz0bP3V-fhjfoeZzDrIrotTk3TPQ14tCDD-894Ci_iJcUJhfaN7huzrG-F-SYO-Dv10yPpKHQWMe96zduCgg97-IQLqs9yJ8E50FGSwh1Bv3_kf8EJZOm3KC_xrL__Buqp_IVHCWmykIfUWYKfto4"/>
+</div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 p-lg text-white">
+<h1 class="font-display-lg text-display-lg mb-2">Memories of Rome</h1>
+<p class="font-body-lg text-body-lg opacity-90">Oct 12 - Oct 16, 2023</p>
+</div>
+</section>
+<!-- Trip at a Glance Bento -->
+<section class="mb-xl">
+<h2 class="font-headline-md text-headline-md mb-lg">Trip at a Glance</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-lg rounded-xl shadow-[0px_4px_20px_rgba(26,26,26,0.06)] flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined">explore</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Discovery</p>
+<p class="font-headline-md text-headline-md">3 New Vibes Discovered</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl shadow-[0px_4px_20px_rgba(26,26,26,0.06)] flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Top Spot</p>
+<p class="font-headline-md text-headline-md">Da Enzo al 29</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Narrative Summary -->
+<section class="bg-surface-container-low rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,26,26,0.06)] mb-xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md">AI Narrative</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Your Rome journey was defined by hidden courtyards and sunset views. You gravitated towards the historic charm of Trastevere, uncovering culinary gems that speak to the city's soul. From the early morning quiet near the Pantheon to vibrant evenings sharing pasta, this trip perfectly balanced iconic sightseeing with authentic, local rhythms.
+            </p>
+<div class="mt-lg flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-lg py-3 rounded-[16px] w-full sm:w-auto hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                    Share Postcard
+                </button>
+<button class="bg-white border border-outline font-label-md text-label-md text-primary px-lg py-3 rounded-[16px] w-full sm:w-auto hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+                    Export to Saved Guides
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-xl z-50 flex justify-around items-center mx-auto md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

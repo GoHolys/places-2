@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Local - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001849",
+                      "surface": "#fdf8f8",
+                      "surface-container-low": "#f7f3f2",
+                      "surface-bright": "#fdf8f8",
+                      "on-secondary-container": "#f9f7ff",
+                      "background": "#fdf8f8",
+                      "outline-variant": "#c4c7c7",
+                      "secondary-fixed": "#dae1ff",
+                      "surface-container-high": "#ebe7e6",
+                      "surface-variant": "#e5e2e1",
+                      "outline": "#747878",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c8c6c5",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#1c1b1b",
+                      "secondary": "#0050cc",
+                      "tertiary-container": "#1a1c1d",
+                      "tertiary": "#000000",
+                      "on-surface-variant": "#444748",
+                      "surface-dim": "#ddd9d8",
+                      "primary-fixed": "#e5e2e1",
+                      "inverse-on-surface": "#f4f0ef",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "on-background": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#474746",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-surface": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#003fa4",
+                      "inverse-surface": "#313030",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "primary-container": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e2e2e4",
+                      "secondary-container": "#0266ff",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "on-tertiary-container": "#838486",
+                      "on-secondary": "#ffffff",
+                      "primary": "#000000",
+                      "surface-container": "#f1edec",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#858383"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "margin-mobile": "20px",
+                      "xl": "32px",
+                      "margin-tablet": "40px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-[100px] md:pb-0 antialiased font-body-md text-body-md flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md text-primary dark:text-on-primary-fixed docked full-width top-0 sticky z-50 flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full">
+<div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[24px]">location_on</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg font-display-lg text-headline-lg-mobile text-primary dark:text-on-primary-fixed tracking-tight">The Local</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGdv5--xh9jWMRh0SAwOX-I08-4dV3u2ZaAxUOdusIai5dqz2t-ov_SBXnsp1OyX276rmXEd9Anh2LygdSizCQ22cfEZCmX0-SbQ_C_k1OGIgFHGRtGA1OjawsXNwdN7_Bxqq4lHb-_2mwyXGoHkXUgXqUD0fNWINoxUXTjYOboQOnBVLwpmbTwuGgE1TqPJvNJLP_-OvLMYuk69EP2WkgvYwduZG05416vj56KW29ZV7qq6uXNsp7U4QIYgAMgAu972L_XhGzyM"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin-mobile md:px-margin-tablet py-xl max-w-3xl mx-auto w-full">
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-xs">Settings &amp; Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your preferences and personal information.</p>
+</div>
+<!-- Settings Groups -->
+<div class="space-y-lg">
+<!-- Profile Settings -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant mb-sm pl-sm uppercase tracking-wider">Account</h2>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(26,26,26,0.02)] border border-surface-variant/50">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">person</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Profile Settings</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Update your name, bio, and avatar</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-variant/50 w-[calc(100%-32px)] mx-auto"></div>
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">payment</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Payment Methods</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Manage saved cards and billing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- App Preferences -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant mb-sm pl-sm uppercase tracking-wider">Preferences</h2>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(26,26,26,0.02)] border border-surface-variant/50">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">notifications</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Notifications</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Push, email, and SMS alerts</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-variant/50 w-[calc(100%-32px)] mx-auto"></div>
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">language</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">App Language</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Security -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant mb-sm pl-sm uppercase tracking-wider">Security &amp; Data</h2>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(26,26,26,0.02)] border border-surface-variant/50">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">lock</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Privacy &amp; Data</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Manage data sharing and visibility</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-variant/50 w-[calc(100%-32px)] mx-auto"></div>
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">security</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Password &amp; Security</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Change password and 2FA</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Actions -->
+<section class="pt-md">
+<button class="w-full bg-surface-container-lowest border border-error/20 text-error font-label-md text-label-md py-md rounded-xl hover:bg-error/5 transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                    Log Out
+                </button>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-xl fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 bg-white dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(26,26,26,0.06)] fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center mx-auto">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">bookmark</span>
+<span class="font-label-sm text-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 hover:opacity-100 transition-all" href="#" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined text-[24px] mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

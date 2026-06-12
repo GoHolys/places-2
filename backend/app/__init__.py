@@ -1,0 +1,1 @@
+"""Smart Tourist Discovery backend."""

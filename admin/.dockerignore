@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.vite
+.turbo
+.cache
+coverage
+*.log
+*.sqlite
+*.db
+.env
+.env.*
+!.env.example

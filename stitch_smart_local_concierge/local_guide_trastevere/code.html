@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neighborhood Guide - The Local</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#0266ff",
+                      "on-secondary-fixed": "#001849",
+                      "primary-fixed": "#e5e2e1",
+                      "outline": "#747878",
+                      "primary": "#000000",
+                      "on-secondary-fixed-variant": "#003fa4",
+                      "secondary-fixed": "#dae1ff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "primary-container": "#1c1b1b",
+                      "inverse-surface": "#313030",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f7f3f2",
+                      "inverse-on-surface": "#f4f0ef",
+                      "on-tertiary-container": "#838486",
+                      "on-error": "#ffffff",
+                      "surface": "#fdf8f8",
+                      "inverse-primary": "#c8c6c5",
+                      "outline-variant": "#c4c7c7",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#ddd9d8",
+                      "surface-container-high": "#ebe7e6",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#0050cc",
+                      "on-surface": "#1c1b1b",
+                      "tertiary": "#000000",
+                      "secondary-fixed-dim": "#b3c5ff",
+                      "on-primary-fixed-variant": "#474746",
+                      "on-secondary-container": "#f9f7ff",
+                      "surface-container-highest": "#e5e2e1",
+                      "tertiary-fixed": "#e2e2e4",
+                      "surface-container": "#f1edec",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "on-surface-variant": "#444748",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#1a1c1d",
+                      "surface-bright": "#fdf8f8",
+                      "on-primary-container": "#858383",
+                      "background": "#fdf8f8",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-variant": "#e5e2e1",
+                      "primary-fixed-dim": "#c8c6c5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "base": "4px",
+                      "margin-tablet": "40px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle fade-in animation for scroll elements */
+        @keyframes fadeInSubtle {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInSubtle 0.6s ease-out forwards;
+        }
+        
+        /* Hide scrollbar for clean horizontal scrolls */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-50 bg-surface dark:bg-surface flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-tablet py-4 w-full">
+<div class="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed" data-icon="location_on">location_on</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary dark:text-on-primary-fixed tracking-tight">The Local</span>
+</div>
+<div class="hover:opacity-80 transition-opacity cursor-pointer active:scale-95 transition-transform duration-200">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0nxa2oMLMBUh-yyt8S-GERZeec27o5xWH2-FwVj5sQMo9B--fRw_fGjR0Em-dDtw_7KL0KuS7vPtZyE-8bpEmEk6BSf4rTPXe7ZUWlHKj1IU2Lu0QMUpMVQK4xk9nIbZuqQbuohWIV2Q4ISk0tTR0Zv7eL_W9tUpdERHC3XIUSlJVVWVy5QmLebZcIcd0eKzm1-mOPPH_YVueGXzI1sjZ7xCHUNw-e8UH0RarruJaq5e7LGD9xj9nW_QvYmtQF5Ug7nZVck7kUlM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet py-8 space-y-xl">
+<!-- Hero Section -->
+<section class="space-y-4 animate-fade-in">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined" style="font-size: 18px;">map</span>
+<span>Trastevere, Rome</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Practical Guide</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Essential, hyper-local intelligence for navigating Trastevere safely and efficiently. Curated for the discerning traveler.</p>
+<div class="flex gap-2 pt-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-sm border border-outline-variant/30">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+                    Current Area
+                </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-sm border border-outline-variant/30">
+<span class="material-symbols-outlined" style="font-size: 14px;">update</span>
+                    Updated Today
+                </span>
+</div>
+</section>
+<!-- Safety Section (Bento Grid) -->
+<section class="space-y-6 animate-fade-in" style="animation-delay: 0.1s;">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">shield</span>
+                    Safety Intelligence
+                </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Status Card -->
+<div class="md:col-span-1 bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between shadow-[0px_4px_20px_rgba(26,26,26,0.02)]">
+<div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-secondary-fixed fill">verified_user</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Overall Rating</h3>
+<p class="font-body-md text-on-surface-variant">Trastevere is generally very safe, characterized by busy, well-lit main streets even late at night.</p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-[#10B981]"></span>
+</span>
+<span class="font-label-md text-on-surface">Safe to walk at night</span>
+</div>
+</div>
+</div>
+<!-- Scam Alerts -->
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 shadow-[0px_4px_20px_rgba(26,26,26,0.02)]">
+<div class="flex items-center gap-2 mb-3 text-error">
+<span class="material-symbols-outlined">warning</span>
+<h4 class="font-label-md text-label-md font-bold uppercase tracking-wider">Common Scams</h4>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5" style="font-size: 20px;">front_hand</span>
+<div>
+<span class="block font-label-md text-on-surface">The "Friendship Bracelet"</span>
+<span class="block font-body-md text-sm text-on-surface-variant">Individuals may approach offering a free bracelet. Refuse politely but firmly and keep walking.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5" style="font-size: 20px;">account_balance_wallet</span>
+<div>
+<span class="block font-label-md text-on-surface">Pickpocketing Hotspots</span>
+<span class="block font-body-md text-sm text-on-surface-variant">Particularly active around Piazza Trilussa and on the pedestrian bridge (Ponte Sisto).</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 shadow-[0px_4px_20px_rgba(26,26,26,0.02)] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container-low to-surface-container z-0"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-3 text-secondary">
+<span class="material-symbols-outlined">directions_walk</span>
+<h4 class="font-label-md text-label-md font-bold uppercase tracking-wider">Safe Corridors</h4>
+</div>
+<p class="font-body-md text-on-surface-variant mb-4">Stick to these well-trafficked, well-lit streets during late hours:</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface rounded-full text-on-surface font-label-sm border border-outline-variant/50">Via della Lungaretta</span>
+<span class="px-3 py-1 bg-surface rounded-full text-on-surface font-label-sm border border-outline-variant/50">Viale di Trastevere</span>
+<span class="px-3 py-1 bg-surface rounded-full text-on-surface font-label-sm border border-outline-variant/50">Piazza di Santa Maria</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transport Section (Horizontal Scroll & Cards) -->
+<section class="space-y-6 animate-fade-in" style="animation-delay: 0.2s;">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">commute</span>
+                    Transport Logistics
+                </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- App Recommendations -->
+<div class="bg-surface rounded-xl p-6 border border-outline-variant/30 shadow-[0px_4px_20px_rgba(26,26,26,0.06)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Essential Apps</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold">M</div>
+<div>
+<span class="block font-label-md text-on-surface">Moovit</span>
+<span class="block font-label-sm text-on-surface-variant">Best for real-time bus tracking</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">download</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-[#000000] text-[#FFFFFF] flex items-center justify-center font-bold">F</div>
+<div>
+<span class="block font-label-md text-on-surface">FreeNow</span>
+<span class="block font-label-sm text-on-surface-variant">Reliable licensed taxi hailing</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">download</span>
+</div>
+</div>
+</div>
+<!-- Nearest Transit Points -->
+<div class="bg-surface rounded-xl p-6 border border-outline-variant/30 shadow-[0px_4px_20px_rgba(26,26,26,0.06)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Key Transit Points</h3>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">tram</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Tram 8 (Viale Trastevere)</h4>
+<p class="font-body-md text-sm text-on-surface-variant mb-1">Direct connection to Piazza Venezia (City Center).</p>
+<span class="inline-block px-2 py-0.5 bg-surface-container-low text-on-surface-variant font-label-sm rounded border border-outline-variant/30">Runs every 8 mins</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">subway</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Piramide (Line B)</h4>
+<p class="font-body-md text-sm text-on-surface-variant mb-1">Nearest Metro station. Requires a bus (Line 3 or 75) or a 25-min walk.</p>
+<span class="inline-block px-2 py-0.5 bg-surface-container-low text-on-surface-variant font-label-sm rounded border border-outline-variant/30">Not ideal for quick trips</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Emergency & Practical Services -->
+<section class="space-y-6 animate-fade-in" style="animation-delay: 0.3s;">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">medical_services</span>
+                    Emergency &amp; Services
+                </h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- Emergency Numbers -->
+<div class="bg-error-container rounded-xl p-5 border border-error/20">
+<div class="flex items-center gap-2 mb-4 text-on-error-container">
+<span class="material-symbols-outlined fill">phone_in_talk</span>
+<h3 class="font-label-md text-label-md font-bold uppercase">Emergency Dial</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center bg-surface/50 p-2 rounded">
+<span class="font-label-md text-on-error-container">General Emergency</span>
+<span class="font-headline-md text-on-error-container font-bold">112</span>
+</div>
+<div class="flex justify-between items-center bg-surface/50 p-2 rounded">
+<span class="font-label-md text-on-error-container">Ambulance</span>
+<span class="font-headline-md text-on-error-container font-bold">118</span>
+</div>
+</div>
+</div>
+<!-- 24h Pharmacy -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-2 text-secondary">
+<span class="material-symbols-outlined">local_pharmacy</span>
+<h3 class="font-label-md text-label-md font-bold uppercase">24h Pharmacy</h3>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-lg mb-1">Farmacia Trastevere</h4>
+<p class="font-body-md text-sm text-on-surface-variant mb-3">Viale di Trastevere, 80</p>
+<button class="w-full py-2 px-4 bg-surface border border-outline-variant rounded-lg font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">navigation</span>
+                        Get Directions
+                    </button>
+</div>
+<!-- Local Police -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-2 text-on-surface">
+<span class="material-symbols-outlined">local_police</span>
+<h3 class="font-label-md text-label-md font-bold uppercase">Carabinieri Station</h3>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface text-lg mb-1">Stazione Roma Trastevere</h4>
+<p class="font-body-md text-sm text-on-surface-variant mb-3">Via di S. Francesco a Ripa, 64</p>
+<button class="w-full py-2 px-4 bg-surface border border-outline-variant rounded-lg font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">navigation</span>
+                        Get Directions
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl font-label-sm text-label-sm font-display-lg text-headline-md text-primary fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full px-4 py-2 bg-white dark:bg-inverse-surface shadow-[0px_4px_20px_rgba(26,26,26,0.06)] shadow-xl fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center mx-auto md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<!-- Active Tab: Discover (Closest semantic match to a Guide) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold scale-110 hover:opacity-100 transition-all Active: scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined fill">explore</span>
+<span>Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span>Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container opacity-60 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<!-- Desktop SideNav Replacement (Hidden on mobile, visible on md+) -->
+<!-- Note: Following instructions, top app bar is used for navigation on desktop, 
+         bottom bar hidden on desktop. Creating a subtle desktop-only nav structure in the top bar. -->
+<div class="hidden md:flex fixed top-4 right-margin-tablet z-50 gap-6 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Home</a>
+<a class="text-secondary font-label-md font-bold" href="#">Discover</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Saved</a>
+</div>
+</body></html>
